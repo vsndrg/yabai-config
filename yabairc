@@ -25,3 +25,18 @@ sudo -n "$YABAI" --load-sa
 "$YABAI" -m config mouse_follows_focus          off
 "$YABAI" -m config focus_follows_mouse          off
 "$YABAI" -m config mouse_drop_action            swap
+
+# Floating rules (labeled so reloading yabairc stays idempotent)
+"$YABAI" -m rule --add label=float-system-apps \
+    app="^(System Settings|System Information|Software Update|Calculator|Archive Utility|Digital Color Meter|ColorSync Utility|Passwords|Keychain Access|Font Book|Disk Utility|Activity Monitor)$" \
+    manage=off
+
+"$YABAI" -m rule --add label=float-utilities \
+    app="^(Karabiner-Elements|Karabiner-EventViewer|Stats|LangSwitch|CallHint|Speedtest)$" \
+    manage=off
+
+"$YABAI" -m rule --add label=float-finder-dialogs \
+    app="^Finder$" title="(Co(py|nnect)|Move|Info|Settings|Preferences|Trash|Bin)" \
+    manage=off
+
+"$YABAI" -m rule --apply
