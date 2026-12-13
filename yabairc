@@ -1,53 +1,27 @@
-# Auto load scripting addition (for this to work the command 'yabai --load-sa' should run without sudo and password)
-# More details: https://github.com/koekeishiya/yabai/wiki/Installing-yabai-(latest-release)#configure-scripting-addition
-yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
-sudo yabai --load-sa
+#!/usr/bin/env sh
 
-yabai -m config layout bsp
-yabai -m config window_placement second_child
+YABAI="$HOME/.local/bin/yabai"
 
-yabai -m config top_padding 4
-yabai -m config bottom_padding 4
-yabai -m config left_padding 4
-yabai -m config right_padding 4
-yabai -m config window_gap 4
+# Scripting addition: load now and automatically whenever Dock restarts
+"$YABAI" -m signal --add event=dock_did_restart action="sudo $YABAI --load-sa"
+sudo "$YABAI" --load-sa
 
-yabai -m config --space 5 layout float
-yabai -m config --space 6 layout float
-yabai -m config --space 7 layout float
-yabai -m config --space 8 layout float
+# Tiling layout
+"$YABAI" -m config layout                       bsp
+"$YABAI" -m config window_placement             second_child
+"$YABAI" -m config window_animation_duration    0.0
 
-# yabai -m config mouse_follows_focus on
-yabai -m config mouse_modifier cmd
-yabai -m config mouse_action1 move
-yabai -m config mouse_action2 resize
+# Gaps & bar strip matching VsndBar (Config.gap = 6):
+# - Built-in display (32pt notch via safeAreaInsets.top): 32 + 6 = 38pt top
+# - External / iPad display (30pt menu bar strip):        30 + 6 = 36pt top
+"$YABAI" -m config external_bar                 all:30:0
+"$YABAI" -m config top_padding                  6
+"$YABAI" -m config bottom_padding               6
+"$YABAI" -m config left_padding                 6
+"$YABAI" -m config right_padding                6
+"$YABAI" -m config window_gap                   6
 
-yabai -m config window_border off
-
-yabai -m config window_shadow float
-
-yabai -m mouse_drop_action swap
-
-yabai -m rule --add app="^System Settings$" manage=off sub-layer=below
-yabai -m rule --add app="^Telegram$" float=on
-# yabai -m rule --add app="^Yandex Music$" float=on
-yabai -m rule --add app="^Find My$" float=on
-yabai -m rule --add app="^Outline$" float=on
-yabai -m rule --add app="^Photo Booth$" float=on
-yabai -m rule --add app="^Weather$" float=on
-yabai -m rule --add app="^Preview$" float=on
-yabai -m rule --add app="^Finder$" float=on
-yabai -m rule --add app="^App Store$" float=on
-
-# Make Teams overlay appear on all spaces
-# yabai -m rule --add app="^Microsoft Teams$" title="^$" manage=off sticky=on layer=above
-
-# # Animations
-# yabai -m config active_window_opacity 1.00
-# yabai -m config normal_window_opacity 0.92
-# yabai -m config window_animation_duration 0.10
-# yabai -m config window_animation_easing ease_out_quint
-# yabai -m config window_opacity_duration 0.15
-
-# borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=2.0 blacklist="iPhone Mirroring" &
-
+# Focus & mouse (cross-monitor lazy-center is handled by vsnd-wm)
+"$YABAI" -m config mouse_follows_focus          off
+"$YABAI" -m config focus_follows_mouse          off
+"$YABAI" -m config mouse_drop_action            swap
