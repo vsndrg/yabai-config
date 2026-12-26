@@ -28,7 +28,7 @@ sudo -n "$YABAI" --load-sa
 
 # Floating rules (labeled so reloading yabairc stays idempotent)
 "$YABAI" -m rule --add label=float-system-apps \
-    app="^(System Settings|System Information|Software Update|Calculator|Archive Utility|Digital Color Meter|ColorSync Utility|Passwords|Keychain Access|Font Book|Disk Utility|Activity Monitor)$" \
+    app="^(System Settings|System Information|Software Update|Calculator|Archive Utility|Digital Color Meter|ColorSync Utility|Passwords|Keychain Access|Font Book|Disk Utility|Activity Monitor|Home)$" \
     manage=off
 
 "$YABAI" -m rule --add label=float-utilities \
