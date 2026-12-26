@@ -26,6 +26,12 @@ sudo -n "$YABAI" --load-sa
 "$YABAI" -m config focus_follows_mouse          off
 "$YABAI" -m config mouse_drop_action            swap
 
+# Keep tiled and floating windows on the same stacking sub-layer so focusing
+# a tiled window raises it above floating windows (and vice versa).
+"$YABAI" -m rule --add label=normal-sub-layer \
+    app=".*" \
+    sub-layer=normal
+
 # Floating rules (labeled so reloading yabairc stays idempotent)
 "$YABAI" -m rule --add label=float-system-apps \
     app="^(System Settings|System Information|Software Update|Calculator|Archive Utility|Digital Color Meter|ColorSync Utility|Passwords|Keychain Access|Font Book|Disk Utility|Activity Monitor|Home)$" \
